@@ -1,0 +1,103 @@
+/* Stitch Shimmer Edition Styles (Scoped to data-visual="shimmer") */
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes twinkleStar {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.82) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(14deg);
+  }
+}
+
+/* Aurora Canvas Backgrounds */
+html[data-visual='shimmer'] body {
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 14% 10%, rgba(165, 180, 252, 0.55), transparent 65%),
+    radial-gradient(ellipse 52% 45% at 88% 12%, rgba(232, 121, 249, 0.28), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 52% 92%, rgba(125, 211, 252, 0.42), transparent 65%);
+}
+
+html.dark[data-visual='shimmer'] body {
+  background-color: #020d1f;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 12% 10%, rgba(99, 102, 241, 0.34), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 88% 12%, rgba(217, 70, 239, 0.24), transparent 60%),
+    radial-gradient(ellipse 48% 42% at 52% 92%, rgba(56, 189, 248, 0.2), transparent 65%),
+    radial-gradient(ellipse 35% 35% at 32% 55%, rgba(124, 58, 237, 0.14), transparent 65%);
+}
+
+/* Shimmer Surfaces */
+html[data-visual='shimmer'] .surface-panel {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 249, 255, 0.95) 100%);
+  border-color: rgba(195, 192, 255, 0.55);
+  box-shadow:
+    0 18px 42px rgba(42, 20, 180, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+html.dark[data-visual='shimmer'] .surface-panel {
+  background: linear-gradient(165deg, rgba(16, 32, 54, 0.84) 0%, rgba(8, 20, 38, 0.9) 100%);
+  border-color: rgba(195, 192, 255, 0.2);
+  box-shadow:
+    0 18px 45px rgba(0, 8, 22, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Shimmer CTA Button Effect */
+html[data-visual='shimmer'] .cta-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2a14b4 0%, #4338ca 52%, #712ae2 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 6px 22px rgba(67, 56, 202, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+}
+
+html.dark[data-visual='shimmer'] .cta-primary {
+  background: linear-gradient(135deg, #312e81 0%, #4338ca 52%, #6d28d9 100%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 6px 24px rgba(147, 51, 234, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+html[data-visual='shimmer'] .cta-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  animation: shimmerSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html[data-visual='shimmer'] .cta-primary::after,
+  .animate-shimmer-sweep,
+  .animate-twinkle-star,
+  .skeleton {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,78 @@
+:root {
+  /* Light Theme Tokens (Default) */
+  --color-surface: #f5f7ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eef2ff;
+  --color-surface-container: #e5eaff;
+  --color-surface-container-high: #dbe3ff;
+
+  --color-on-surface: #0f172a;
+  --color-on-surface-variant: #475569;
+
+  --color-primary: #2a14b4;
+  --color-primary-container: #e0e7ff;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #1e1b4b;
+
+  --color-secondary: #712ae2;
+  --color-secondary-container: #f3e8ff;
+  --color-on-secondary-container: #4c1d95;
+
+  --color-tertiary-container: #e0f2fe;
+  --color-on-tertiary-container: #075985;
+
+  --color-outline: #94a3b8;
+  --color-outline-variant: #cbd5e1;
+
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #7f1d1d;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Independent Skeleton Loading Tokens */
+  --color-skeleton-base: #e2e8f0;
+  --color-skeleton-highlight: #f1f5f9;
+}
+
+.dark {
+  /* Dark Theme Tokens */
+  --color-surface: #020d1f;
+  --color-surface-container-lowest: #061224;
+  --color-surface-container-low: #0b1a30;
+  --color-surface-container: #10223c;
+  --color-surface-container-high: #172e4f;
+
+  --color-on-surface: #e6eeff;
+  --color-on-surface-variant: #9eb0d1;
+
+  --color-primary: #c3c0ff;
+  --color-primary-container: #4338ca;
+  --color-on-primary: #1e1b4b;
+  --color-on-primary-container: #e0e7ff;
+
+  --color-secondary: #e879f9;
+  --color-secondary-container: #4a1d6e;
+  --color-on-secondary-container: #f5d0fe;
+
+  --color-tertiary-container: #0c4a6e;
+  --color-on-tertiary-container: #bae6fd;
+
+  --color-outline: #4b5e80;
+  --color-outline-variant: #1e3354;
+
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+  --color-error-container: #450a0a;
+  --color-on-error-container: #fecaca;
+
+  /* Independent Skeleton Loading Tokens */
+  --color-skeleton-base: #172e4f;
+  --color-skeleton-highlight: #1e3a63;
+}

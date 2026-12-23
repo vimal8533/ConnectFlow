@@ -1,0 +1,41 @@
+import http from 'node:http';
+import { createApp } from './app.js';
+import { connectDatabase, disconnectDatabase } from './config/db.js';
+import { env } from './config/env.js';
+import { attachSocketServer } from './sockets/socket.js';
+
+async function bootstrap(): Promise<void> {
+  const app = createApp();
+  const server = http.createServer(app);
+  const io = attachSocketServer(server);
+
+  try {
+    await connectDatabase();
+    console.info('Connected to MongoDB.');
+  } catch (error) {
+    console.warn('MongoDB connection unavailable at startup:', error);
+  }
+
+  server.listen(env.port, () => {
+    console.info(`Server running on http://localhost:${env.port} (${env.nodeEnv})`);
+  });
+
+  const shutdown = (signal: string) => {
+    console.info(`Received ${signal}. Shutting down gracefully...`);
+    io.close(() => {
+      server.close(async () => {
+        await disconnectDatabase();
+        process.exit(0);
+      });
+    });
+    setTimeout(() => process.exit(1), 10_000).unref();
+  };
+
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+}
+
+bootstrap().catch((error: unknown) => {
+  console.error('Failed to start server:', error);
+  process.exit(1);
+});
