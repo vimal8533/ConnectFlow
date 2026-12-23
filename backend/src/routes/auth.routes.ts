@@ -130,10 +130,11 @@ authRouter.get('/me', requireAuth, async (req: AuthenticatedRequest, res, next) 
 });
 
 authRouter.post('/logout', (_req, res) => {
+  const isProd = env.nodeEnv === 'production';
   res.clearCookie(env.cookieName, {
     httpOnly: true,
-    secure: env.nodeEnv === 'production',
-    sameSite: 'lax',
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
     path: '/',
   });
   res.status(200).json({
