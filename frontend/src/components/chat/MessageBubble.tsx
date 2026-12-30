@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useRef, useState, type TouchEvent } from 'react';
 import type { Message } from '../../types/chat';
 
 interface MessageBubbleProps {
@@ -21,6 +21,33 @@ export const MessageBubble = memo(function MessageBubble({
   onReact,
 }: MessageBubbleProps) {
   const [showMenu, setShowMenu] = useState(false);
+  const [swipeX, setSwipeX] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const handleTouchStart = (event: TouchEvent) => {
+    if (message.deletedForEveryone || !onReply) return;
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchMove = (event: TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const currentX = event.touches[0]?.clientX ?? touchStartX.current;
+    const delta = currentX - touchStartX.current;
+    if (delta > 0 && delta <= 72) {
+      setSwipeX(delta);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (swipeX >= 56 && onReply) {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(15);
+      }
+      onReply(message);
+    }
+    touchStartX.current = null;
+    setSwipeX(0);
+  };
 
   const renderReceiptIcon = () => {
     if (!isOutgoing) return null;
@@ -74,7 +101,11 @@ export const MessageBubble = memo(function MessageBubble({
   return (
     <div
       id={`msg-${message.id}`}
-      className={`group relative flex items-end gap-1.5 ${
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      style={swipeX > 0 ? { transform: `translateX(${swipeX}px)` } : undefined}
+      className={`group relative flex items-end gap-1.5 transition-transform ${
         isOutgoing ? 'justify-end' : 'justify-start'
       }`}
     >

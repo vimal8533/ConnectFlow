@@ -236,6 +236,24 @@ export function ChatDashboard() {
       });
     };
 
+    const handleReceiptBatch = (payload: {
+      conversationId: string;
+      status: 'read';
+      userId: string;
+    }) => {
+      if (payload.userId === currentUserId) return;
+      setMessagesByConv((prev) => {
+        const list = prev[payload.conversationId];
+        if (!list) return prev;
+        return {
+          ...prev,
+          [payload.conversationId]: list.map((msg) =>
+            msg.senderId === currentUserId ? { ...msg, status: payload.status } : msg,
+          ),
+        };
+      });
+    };
+
     const handleReconnect = () => {
       void loadConversations();
       socket.emit('join_conversation', activeId);
@@ -296,6 +314,7 @@ export function ChatDashboard() {
     socket.on('user_typing', handleTyping);
     socket.on('user_stopped_typing', handleStoppedTyping);
     socket.on('receipt_updated', handleReceipt);
+    socket.on('receipt_updated_batch', handleReceiptBatch);
     socket.on('call_incoming', handleCallIncoming);
     socket.on('call_answered', handleCallAnswered);
     socket.on('call_ice_candidate', handleIceCandidate);
@@ -310,6 +329,7 @@ export function ChatDashboard() {
       socket.off('user_typing', handleTyping);
       socket.off('user_stopped_typing', handleStoppedTyping);
       socket.off('receipt_updated', handleReceipt);
+      socket.off('receipt_updated_batch', handleReceiptBatch);
       socket.off('call_incoming', handleCallIncoming);
       socket.off('call_answered', handleCallAnswered);
       socket.off('call_ice_candidate', handleIceCandidate);
@@ -670,7 +690,7 @@ export function ChatDashboard() {
   );
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-surface">
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-surface">
       <NavRail
         onOpenNewChat={handleOpenNewChat}
         onOpenCreateGroup={handleOpenCreateGroup}

@@ -257,7 +257,7 @@ export const MessageComposer = memo(function MessageComposer({
             onChange={(event) => setText(event.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Write a message…"
-            className="w-full rounded-xl border border-outline-variant bg-surface-low px-4 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-outline-variant bg-surface-low px-4 py-2.5 text-base text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:text-sm"
           />
         </label>
 

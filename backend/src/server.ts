@@ -6,6 +6,7 @@ import {
   startDatabaseReconnectLoop,
 } from './config/db.js';
 import { env } from './config/env.js';
+import { User } from './models/index.js';
 import { attachSocketServer } from './sockets/socket.js';
 
 async function bootstrap(): Promise<void> {
@@ -15,7 +16,8 @@ async function bootstrap(): Promise<void> {
 
   try {
     await connectDatabase();
-    console.info('Connected to MongoDB.');
+    await User.updateMany({ status: 'online' }, { status: 'offline' });
+    console.info('Connected to MongoDB (reset stale online statuses).');
   } catch (error) {
     console.warn(
       'MongoDB connection unavailable at startup:',

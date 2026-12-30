@@ -248,7 +248,7 @@ export function attachSocketServer(httpServer: HttpServer): Server {
         await assertConversationMember(conversationId, userId);
 
         const updated = await Message.findOneAndUpdate(
-          { _id: messageId, conversationId, status: 'sent' },
+          { _id: messageId, conversationId, senderId: { $ne: userId }, status: 'sent' },
           { $set: { status: 'delivered' } },
           { new: true },
         ).lean();
@@ -283,7 +283,12 @@ export function attachSocketServer(httpServer: HttpServer): Server {
         await assertConversationMember(conversationId, userId);
 
         const updated = await Message.findOneAndUpdate(
-          { _id: messageId, conversationId, readBy: { $ne: userId } },
+          {
+            _id: messageId,
+            conversationId,
+            senderId: { $ne: userId },
+            readBy: { $ne: userId },
+          },
           { $addToSet: { readBy: userId }, $set: { status: 'read' } },
           { new: true },
         ).lean();
@@ -298,6 +303,51 @@ export function attachSocketServer(httpServer: HttpServer): Server {
         }
       } catch {
         // Ignore invalid receipt payloads
+      }
+    });
+
+    // Batched seen receipt: marks all unread messages up to lastReadMessageId in one DB query
+    socket.on('mark_read_up_to', async (payload: unknown) => {
+      try {
+        if (typeof payload !== 'object' || payload === null) return;
+        const { conversationId, lastReadMessageId } = payload as {
+          conversationId?: unknown;
+          lastReadMessageId?: unknown;
+        };
+        if (
+          typeof conversationId !== 'string' ||
+          typeof lastReadMessageId !== 'string' ||
+          !isValidObjectId(lastReadMessageId)
+        ) {
+          return;
+        }
+        await assertConversationMember(conversationId, userId);
+
+        const anchor = await Message.findOne({ _id: lastReadMessageId, conversationId })
+          .select('createdAt')
+          .lean();
+        if (!anchor) return;
+
+        const result = await Message.updateMany(
+          {
+            conversationId,
+            senderId: { $ne: userId },
+            createdAt: { $lte: anchor.createdAt },
+            readBy: { $ne: userId },
+          },
+          { $addToSet: { readBy: userId }, $set: { status: 'read' } },
+        );
+
+        if (result.modifiedCount > 0) {
+          io.to(`conv:${conversationId}`).emit('receipt_updated_batch', {
+            conversationId,
+            upToCreatedAt: anchor.createdAt.toISOString(),
+            status: 'read',
+            userId,
+          });
+        }
+      } catch {
+        // Ignore invalid batch receipt payloads
       }
     });
 
