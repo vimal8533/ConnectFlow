@@ -55,9 +55,18 @@ const AiAssistantModal = lazy(() =>
   })),
 );
 
-const RTC_CONFIG: RTCConfiguration = {
-  iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
-};
+const iceServers: RTCIceServer[] = [
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: 'stun:stun1.l.google.com:19302' },
+];
+const turnUrl = import.meta.env.VITE_TURN_URL as string | undefined;
+const turnUsername = import.meta.env.VITE_TURN_USERNAME as string | undefined;
+const turnCredential = import.meta.env.VITE_TURN_CREDENTIAL as string | undefined;
+if (turnUrl && turnUsername && turnCredential) {
+  iceServers.push({ urls: turnUrl, username: turnUsername, credential: turnCredential });
+}
+
+const RTC_CONFIG: RTCConfiguration = { iceServers };
 
 export function ChatDashboard() {
   const { user } = useAuth();

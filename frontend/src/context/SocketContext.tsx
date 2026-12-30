@@ -33,7 +33,13 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     }
 
     setConnectionState('connecting');
-    const instance = io({
+    const apiBase = (import.meta.env.VITE_API_BASE_URL as string | undefined) || '';
+    const socketUrl =
+      (import.meta.env.VITE_SOCKET_URL as string | undefined) ||
+      apiBase.replace(/\/api\/?$/, '') ||
+      undefined;
+
+    const instance = io(socketUrl, {
       withCredentials: true,
       transports: ['websocket', 'polling'],
       reconnection: true,

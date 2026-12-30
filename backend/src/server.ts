@@ -1,6 +1,10 @@
 import http from 'node:http';
 import { createApp } from './app.js';
-import { connectDatabase, disconnectDatabase } from './config/db.js';
+import {
+  connectDatabase,
+  disconnectDatabase,
+  startDatabaseReconnectLoop,
+} from './config/db.js';
 import { env } from './config/env.js';
 import { attachSocketServer } from './sockets/socket.js';
 
@@ -13,7 +17,11 @@ async function bootstrap(): Promise<void> {
     await connectDatabase();
     console.info('Connected to MongoDB.');
   } catch (error) {
-    console.warn('MongoDB connection unavailable at startup:', error);
+    console.warn(
+      'MongoDB connection unavailable at startup:',
+      error instanceof Error ? error.message : error,
+    );
+    startDatabaseReconnectLoop();
   }
 
   server.listen(env.port, () => {
