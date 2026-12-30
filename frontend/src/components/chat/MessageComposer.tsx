@@ -134,7 +134,7 @@ export const MessageComposer = memo(function MessageComposer({
   };
 
   return (
-    <div className="surface-panel relative shrink-0 border-t border-outline-variant bg-surface-lowest">
+    <div className="surface-panel relative shrink-0 border-t border-outline-variant bg-surface-lowest pb-[env(safe-area-inset-bottom)]">
       {/* Quick Emoji Picker */}
       {showEmojiPicker && (
         <div

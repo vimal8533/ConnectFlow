@@ -690,7 +690,7 @@ export function ChatDashboard() {
   );
 
   return (
-    <div className="flex h-[100dvh] w-full overflow-hidden bg-surface">
+    <div className="fixed inset-0 flex h-[100dvh] w-full max-w-full overflow-hidden bg-surface">
       <NavRail
         onOpenNewChat={handleOpenNewChat}
         onOpenCreateGroup={handleOpenCreateGroup}
@@ -698,7 +698,9 @@ export function ChatDashboard() {
         onOpenAi={() => setIsAiModalOpen(true)}
         unreadTotal={unreadTotal}
       />
-      <div className={`${mobileShowChat ? 'hidden md:flex' : 'flex'} h-full w-full md:w-auto`}>
+      <div
+        className={`${mobileShowChat ? 'hidden md:flex' : 'flex'} h-full w-full min-w-0 max-w-full overflow-hidden md:w-auto`}
+      >
         {loadingConversations ? (
           <ConversationListSkeleton />
         ) : conversationsError ? (

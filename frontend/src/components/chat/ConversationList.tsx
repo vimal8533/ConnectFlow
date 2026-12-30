@@ -51,7 +51,7 @@ export const ConversationList = memo(function ConversationList({
   return (
     <aside
       aria-label="Conversations"
-      className="surface-panel flex h-full w-full flex-col border-r border-outline-variant bg-surface-lowest md:w-80 lg:w-[340px]"
+      className="surface-panel flex h-full w-full min-w-0 max-w-full flex-col overflow-hidden border-r border-outline-variant bg-surface-lowest md:w-80 lg:w-[340px]"
     >
       {/* Top Header: Brand + Primary Chat Actions (never overlaps) */}
       <div className="flex items-center justify-between gap-2 px-4 pb-3 pt-4">
@@ -150,7 +150,7 @@ export const ConversationList = memo(function ConversationList({
       </div>
 
       {/* Bottom Utility Footer (mobile only; desktop uses NavRail to avoid duplication) */}
-      <div className="flex items-center justify-between gap-2 border-t border-outline-variant px-3 py-2.5 md:hidden">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-t border-outline-variant px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] md:hidden">
         <div className="min-w-0 flex-1 px-1">
           <p className="truncate text-xs font-semibold text-on-surface">
             {user?.name || 'Account'}
